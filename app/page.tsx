@@ -24,7 +24,7 @@ export default function Home() {
       <Portrait />
       <div className="hero-footer"><span>SOFTWARE · SYSTEMS · ELECTRONICS</span><a href="#experience">EXPERIENCE ↓</a></div>
     </section>
-    <section className="section page-width selected-work" id="building" aria-labelledby="building-title"><div className="section-label">01 / BUILDING</div><div className="section-content"><div className="section-heading"><h2 id="building-title">Selected projects.</h2><Link href="/projects/" className="text-link">All projects <span aria-hidden="true">↗</span></Link></div><EntryList entries={featured} cards /></div></section>
+    <section className="section page-width selected-work" id="building" aria-labelledby="building-title"><div className="section-label">01 / BUILDING</div><div className="section-content"><div className="section-heading"><h2 id="building-title">Right now I am working on ...</h2><Link href="/projects/" className="text-link">All projects <span aria-hidden="true">↗</span></Link></div><EntryList entries={featured} cards /></div></section>
     <section className="section page-width experience-section" id="experience" aria-labelledby="experience-title">
       <div className="section-label">02 / EXPERIENCE</div>
       <div className="section-content">

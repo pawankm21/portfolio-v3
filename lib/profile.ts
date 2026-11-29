@@ -10,7 +10,10 @@ export const profile = {
   ],
   experience: [
     { company: 'Goldman Sachs', period: 'JUL 2025 — PRESENT', logo: '/logos/goldman-sachs.svg', logoClass: 'logo-goldman', logoWidth: 58,
-      roles: [{ title: 'Software Engineer Analyst', period: 'JUL 2025 — PRESENT' }] },
+      roles: [
+        { title: 'Software Engineer Associate', period: 'NOV 2026 — PRESENT' },
+        { title: 'Software Engineer Analyst', period: 'JUL 2025 — NOV 2026' },
+      ] },
     { company: 'Informatica', period: 'JUN 2023 — JUN 2025', logo: '/logos/informatica.svg', logoClass: 'logo-informatica', logoWidth: 32,
       roles: [
         { title: 'Software Engineer', period: 'JAN 2025 — JUN 2025' },
