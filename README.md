@@ -91,3 +91,11 @@ The electronics object uses the same disclosure interaction as the book, laptop,
 The portrait artwork stays hidden until the face and all 20 eye images have decoded. A local loading placeholder reserves the same space. If an asset fails or loading exceeds 15 seconds, a retry action appears instead of a partial face. Cursor tracking starts only after the assets are ready.
 
 External reading and viewing links live in `lib/reading.ts`, shared by Home and Writing through `components/reading-list.tsx`. They are separate from authored MDX notes.
+
+## GitHub Pages preview
+
+`.github/workflows/deploy-pages.yml` builds the static export and deploys it to GitHub Pages on every push to `main` (or manually via **Actions → Deploy to GitHub Pages → Run workflow**), as a preview at https://pawankm21.github.io/portfolio-v3/.
+
+One-time setup: **Settings → Pages → Build and deployment → Source:** choose **GitHub Actions**. No custom domain or DNS change is involved; pawanmishra.link stays on Cloudflare.
+
+The preview is served from the `/portfolio-v3` subpath, so the workflow builds with `NEXT_PUBLIC_BASE_PATH=/portfolio-v3` (see `lib/asset.ts`); the Cloudflare build leaves it unset and serves from the root.

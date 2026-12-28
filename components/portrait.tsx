@@ -2,10 +2,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { PortraitPeel } from './portrait-peel';
 import { PortraitObjects } from './portrait-objects';
+import { asset } from '@/lib/asset';
 
 // All positions use the original portrait's coordinate system. Each eye has
 // its own fixed placement, so changing its size never changes the eye spacing.
-const artwork = { src: '/portrait/pawan.png', width: 1199, height: 1312 };
+const artwork = { src: asset('/portrait/pawan.png'), width: 1199, height: 1312 };
 const frames = ['right', 'downright', 'down', 'downleft', 'left', 'upperleft', 'up', 'upperright', 'straight', 'towards'] as const;
 type Gaze = typeof frames[number];
 const centerFrame: Gaze = 'straight';
@@ -32,7 +33,7 @@ export function Portrait() {
     let cancelled = false;
     assetsReady.current = false;
     setAssetState('loading');
-    const sources = [artwork.src, ...frames.flatMap(gaze => eyes.map(eye => `/portrait/eyes/${gaze}_${eye.side}.png`))];
+    const sources = [artwork.src, ...frames.flatMap(gaze => eyes.map(eye => asset(`/portrait/eyes/${gaze}_${eye.side}.png`)))];
     let timeout: ReturnType<typeof setTimeout>;
     const decoded = Promise.all(sources.map(src => {
       const image = new Image();
@@ -111,7 +112,7 @@ export function Portrait() {
         <mask id="portrait-eye-blend" maskContentUnits="objectBoundingBox"><rect width="1" height="1" fill="url(#eye-blend)" /></mask>
       </defs>
       {frames.map(gaze => <g key={gaze} ref={node => { sprites.current[gaze] = node; }} data-gaze-frame={gaze} opacity={gaze === centerFrame ? 1 : 0}>
-        {eyes.map(eye => <image key={eye.side} data-eye={eye.side} href={`/portrait/eyes/${gaze}_${eye.side}.png`} x={eye.x} y={eye.y} width={eye.width} height={eye.height} preserveAspectRatio="none" mask="url(#portrait-eye-blend)" />)}
+        {eyes.map(eye => <image key={eye.side} data-eye={eye.side} href={asset(`/portrait/eyes/${gaze}_${eye.side}.png`)} x={eye.x} y={eye.y} width={eye.width} height={eye.height} preserveAspectRatio="none" mask="url(#portrait-eye-blend)" />)}
       </g>)}
     </svg>
     </div>

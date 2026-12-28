@@ -207,3 +207,24 @@
 .portrait-peel .sticker-peel[data-ready="true"]{visibility:visible}
 .portrait-stage:has(.portrait-peel .sticker-peel[data-ready="true"])>.portrait-artwork{opacity:0;transition:none}
 @media(prefers-reduced-motion:reduce){.portrait-peel{display:none}.portrait-stage:has(.portrait-peel)>.portrait-artwork[data-ready="true"]{opacity:1}}
+
+/* Professional-copy draft: hero actions, experience highlights, about/skills */
+.hero-actions{display:flex;flex-wrap:wrap;gap:28px}
+.hero-proof{font-size:10px;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted)}
+.career-highlights{list-style:none;padding:0;margin:22px 0 0 67px;max-width:560px}
+.career-highlights li{position:relative;font-size:13px;line-height:1.8;color:#45483f;padding-left:18px;margin-top:10px}
+.career-highlights li::before{content:"";position:absolute;left:0;top:11px;width:6px;height:1px;background:var(--red)}
+.career-skills{margin:18px 0 0 67px;font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);line-height:1.9}
+.about-copy{font-size:15px;line-height:1.9;color:#45483f;margin-top:24px;max-width:620px}
+.skills-title{margin-top:48px;font-family:var(--font-display);font-size:32px;letter-spacing:-1px}
+.skill-groups{margin:26px 0 0;border-top:1px solid var(--line)}
+.skill-groups>div{display:grid;grid-template-columns:150px 1fr;gap:24px;padding:18px 0;border-bottom:1px solid var(--line)}
+.skill-groups dt{font-size:10px;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted);padding-top:3px}
+.skill-groups dd{margin:0;font-size:13px;line-height:1.8;color:#45483f}
+.education-line{display:flex;flex-wrap:wrap;gap:18px;margin-top:34px;font-size:13px;color:#45483f}
+.education-line span{font-size:10px;letter-spacing:1px;color:var(--muted);padding-top:2px}
+@media(max-width:700px){
+  .career-highlights,.career-skills{margin-left:65px}
+  .skill-groups>div{grid-template-columns:1fr;gap:6px}
+  .about-copy{font-size:14px}
+}

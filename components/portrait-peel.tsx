@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import StickerPeel from './react-bits/sticker-peel';
+import { asset } from '@/lib/asset';
 
 type Eye = { side: string; x: number; y: number; width: number; height: number };
 export function PortraitPeel({ artwork, eyes, gaze, frames }: { artwork: { src: string; width: number; height: number }; eyes: Eye[]; gaze: string; frames: readonly string[] }) {
@@ -10,7 +11,7 @@ export function PortraitPeel({ artwork, eyes, gaze, frames }: { artwork: { src: 
   const [peel, setPeel] = useState(0);
   useEffect(() => {
     let cancelled = false;
-    const sources = [artwork.src, ...frames.flatMap(frame => eyes.map(eye => `/portrait/eyes/${frame}_${eye.side}.png`))];
+    const sources = [artwork.src, ...frames.flatMap(frame => eyes.map(eye => asset(`/portrait/eyes/${frame}_${eye.side}.png`)))];
     const images = sources.map(src => { const img = new Image(); img.src = src; return img; });
     // Use the same composed artwork before and during the curl, including the current gaze.
     Promise.all(images.map(img => img.decode())).then(() => {
